@@ -1,1 +1,0 @@
-Tie rate of S2 on tuning windows (mpc_E vs rulef_E, J): 0.700. Limit 0.50. PRIMARY SETTING = S3

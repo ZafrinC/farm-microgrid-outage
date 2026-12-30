@@ -1,2 +1,0 @@
-Frozen on 31-Oct-2026 20:45:39 before any evaluation run.
-outDir=results\stress_v2; windowSeed=2026; tuneFrac=0.40; perSeasonEval=25; nLowEval=100; perSeasonTune=10; nLowTune=40; seeds=[1 2 3]; dur=[12 24 24 36]; Le=[0.5 1 1 1.5]; start=uniform,uniform,evening,evening; low=[false false true true]; primary=S2; fallback=S3; gateMaxTie=0.50; mpcCand=[6 NaN;12 NaN;12 0.5;12 0.8;12 0.9;12 1;24 0.8;24 0.9;24 1]; fixedRes=[0.2 0.4 0.6 0.8 1]; fixedTank=[0.7 0.9 1]; rfLo=[0 0.2 0.4]; rfHi=[0.5 0.7 0.9 1]; rfThr=[0.5 1 1.5 2]
