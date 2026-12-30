@@ -26,7 +26,7 @@ def s4(a):
     return R.go(c, 'S3', w, g, x, 2., **kw)
 if __name__ == '__main__':
     quick = '--quick' in sys.argv; here = os.path.dirname(os.path.abspath(__file__))
-    R.OUT = os.path.join(here, '..', 'output_quick' if quick else 'output'); os.makedirs(R.OUT, exist_ok=True)
+    R.OUT = os.path.join(here, 'output_quick' if quick else 'output'); os.makedirs(R.OUT, exist_ok=True)
     WN = {s: sorted({k[1] for k in Q.START if k[0] == s})[:4 if quick else None] for s in Q.SET}
     tune = sorted((w for w in Q.W if Q.W[w]['set'] == 'tune'), key=lambda w: Q.W[w]['pre'])[:4 if quick else 40]
     ALL = ('simple', 'boost', 'boost_shed', 'warn', 'mpc_tuned')

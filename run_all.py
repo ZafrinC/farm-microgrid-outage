@@ -37,7 +37,7 @@ def run(name, f, cols, A):
 
 if __name__ == '__main__':
     quick = '--quick' in sys.argv
-    OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'output_quick' if quick else 'output'); os.makedirs(OUT, exist_ok=True)
+    OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'output_quick' if quick else 'output'); os.makedirs(OUT, exist_ok=True)
     WN = {s: sorted({k[1] for k in Q.START if k[0] == s})[:4 if quick else None] for s in Q.SET}
     tune = sorted((w for w in Q.W if Q.W[w]['set'] == 'tune'), key=lambda w: Q.W[w]['pre'])[:40]
     ALL = ('simple', 'boost', 'boost_shed', 'warn', 'mpc_tuned', 'mpc_nores')

@@ -12,9 +12,9 @@ def one(a):
     o = fmg.simulate(n, Q.W[w]['pv'], g, x, p, Q.prev(w)); m = fmg.metrics(o, g, p); m['cyc96'] = (o['c'] + o['d']).sum() / 18; return m
 if __name__ == '__main__':
     quick = '--quick' in sys.argv; here = os.path.dirname(os.path.abspath(__file__))
-    R.OUT = os.path.join(here, '..', 'output_quick' if quick else 'output'); os.makedirs(R.OUT, exist_ok=True)
+    R.OUT = os.path.join(here, 'output_quick' if quick else 'output'); os.makedirs(R.OUT, exist_ok=True)
     WN = {s: sorted({k[1] for k in Q.START if k[0] == s}) for s in Q.SET}; T = [('S1', .5), ('S3', .5), ('S1', 1.), ('S3', 1.)]
-    sv = {cg: pd.read_csv(os.path.join(here, '..', 'results_matlab', 'price_sensitivity', f)).set_index(['setting', 'controller']) for cg, f in ((.5, 'cg0.5_Cue10_stress_means.csv'), (1., 'cg1_Cue10_stress_means.csv'))}
+    sv = {cg: pd.read_csv(os.path.join(here, f)).set_index(['setting', 'controller']) for cg, f in ((.5, 'cg0.5_Cue10_stress_means.csv'), (1., 'cg1_Cue10_stress_means.csv'))}
     if '--match' in sys.argv:
         d = R.run('tariff_match', one, ['setting', 'window', 'seed', 'controller', 'price', 'assumed_h', 'reserve', 'throughput_weight'],
             [(s, w, 1, 'mpc', cg, D, rho, .02) for s, cg in T for D, rho in CAND for w in WN[s][::4]])

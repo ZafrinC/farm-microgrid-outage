@@ -1,8 +1,8 @@
-"""Loads the weather windows, outage start hours and saved MATLAB results from ../data."""
+"""Loads the weather windows, outage start hours and saved MATLAB results from this folder."""
 import os
 import numpy as np, pandas as pd
 import fmg
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+D = os.path.dirname(os.path.abspath(__file__))
 n = pd.read_csv(os.path.join(D, 'NASA_POWER_Rajshahi_2021_2025_hourly.csv'))
 ghi, tamb = n.ALLSKY_SFC_SW_DWN.values, n.T2M.values
 PV = np.maximum(5 * (ghi / 1000) * (1 - .004 * (tamb + 25 / 800 * ghi - 25)) * .85, 0)      # paper, eqs. (4)-(5)

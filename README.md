@@ -8,7 +8,6 @@ Python 3.9 or later.
 
 ```
 pip install -r requirements.txt
-cd python
 python check.py             # compares the Python port with the saved MATLAB runs
 python run_all.py --quick   # short test, 4 windows per setting
 python run_all.py           # all added experiments, about 25 minutes on two cores
@@ -18,17 +17,21 @@ python run_accounts.py      # full-window cost accounts at three tariffs, about 
 
 New results are written to `output/` or `output_quick/`.
 
-## Folders
+## Files
 
-| Folder | Content |
+All files are in one folder.
+
+| Files | Content |
 | --- | --- |
-| `python/` | Simulator and controllers (`fmg.py`), data loader, check and experiment scripts |
-| `matlab/` | Original simulator and the scripts of the first experiments (Optimization Toolbox needed for MPC) |
-| `data/` | NASA POWER weather for Rajshahi 2021-2025, the 449 windows, outage start hours, and every saved MATLAB run |
-| `results_matlab/` | Saved results of settings S0 to S3, the frozen plan, tuned values and price sensitivity |
-| `results_python/` | Results of the added experiments |
+| `fmg.py`, `saved_runs.py` | Simulator and controllers, data loader |
+| `check.py`, `run_all.py`, `run_extra.py`, `run_accounts.py` | Check against MATLAB and the added experiments |
+| `*.m` | Original MATLAB simulator and the scripts of the first experiments (Optimization Toolbox needed for MPC) |
+| `NASA_POWER_Rajshahi_2021_2025_hourly.csv`, `windows.csv`, `outage_starts.csv`, `matlab_runs.csv` | Weather, the 449 windows, outage start hours, and every saved MATLAB run |
+| `stress_*.csv`, `summary.txt`, `plan_frozen.txt`, `primary_choice.txt`, `tuned_values.csv` | Saved MATLAB results of settings S0 to S3, the frozen plan and tuned values |
+| `cg0.5_*`, `cg1_*` | Saved MATLAB results at 0.50 and 1.00 USD/kWh |
+| `outage_frequency*.csv`, `loss_vs_outage_probability.csv`, `warning_visibility.csv`, `pump_energy.csv`, `daily_cuts.csv`, `s4_*.csv`, `several_outages.csv`, `wear_aware.csv`, `tariff_*.csv` | Results of the added experiments (Python) |
 
-To run the MATLAB scripts, put the NASA csv file in the `matlab/` folder and run `prepareNASAWindows.m` first.
+For the MATLAB scripts, run `prepareNASAWindows.m` first, in a copy of this folder.
 
 ## Settings
 
