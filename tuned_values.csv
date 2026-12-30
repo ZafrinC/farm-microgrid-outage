@@ -1,0 +1,5 @@
+setting,rulef_low,rulef_high,rulef_threshold,mpc_assumed_outage_h,mpc_reserve,fixed_battery_fraction,fixed_tank_target
+S0,0.4,0.7,0.5,12,0.5,0.6,1.0
+S1,0.4,1.0,0.5,24,1.0,1.0,1.0
+S2,0.0,1.0,0.5,12,1.0,1.0,0.7
+S3,0.0,1.0,0.5,24,1.0,0.8,0.7
